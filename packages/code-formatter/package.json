@@ -1,0 +1,23 @@
+{
+  "name": "code-formatter",
+  "version": "2.2.0",
+  "description": "Opinionated code formatter for consistent style across projects",
+  "main": "index.js",
+  "bin": {
+    "code-formatter": "bin/cli.js"
+  },
+  "scripts": {
+    "format": "node bin/cli.js format",
+    "check": "node bin/cli.js check"
+  },
+  "keywords": [
+    "formatter",
+    "style",
+    "lint",
+    "beautify"
+  ],
+  "author": "ZEUS PM",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

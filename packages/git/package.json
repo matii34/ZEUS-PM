@@ -1,0 +1,22 @@
+{
+  "name": "git",
+  "version": "2.42.0",
+  "description": "Git version control system - latest stable release",
+  "main": "index.js",
+  "bin": {
+    "git": "bin/git.js"
+  },
+  "scripts": {
+    "version": "node bin/version.js"
+  },
+  "keywords": [
+    "git",
+    "version-control",
+    "scm",
+    "repository"
+  ],
+  "author": "ZEUS PM",
+  "license": "GPL-2.0",
+  "dependencies": {},
+  "devDependencies": {}
+}

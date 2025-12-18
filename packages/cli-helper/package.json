@@ -1,0 +1,23 @@
+{
+  "name": "cli-helper",
+  "version": "2.0.0",
+  "description": "Utilities for building powerful command-line interfaces",
+  "main": "index.js",
+  "bin": {
+    "cli-helper": "bin/cli.js"
+  },
+  "scripts": {
+    "help": "node bin/cli.js --help"
+  },
+  "keywords": [
+    "cli",
+    "command",
+    "argument",
+    "parser",
+    "interactive"
+  ],
+  "author": "ZEUS PM",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

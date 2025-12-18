@@ -1,0 +1,20 @@
+{
+  "name": "task-scheduler",
+  "version": "1.1.0",
+  "description": "Schedule and manage background tasks and cron jobs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node bin/scheduler.js",
+    "list": "node bin/list-tasks.js"
+  },
+  "keywords": [
+    "scheduler",
+    "cron",
+    "task",
+    "background-job"
+  ],
+  "author": "ZEUS PM",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

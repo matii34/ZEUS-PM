@@ -1,0 +1,24 @@
+{
+  "name": "sys-monitor",
+  "version": "2.0.0",
+  "description": "System monitoring and performance analysis tool",
+  "main": "index.js",
+  "bin": {
+    "sys-monitor": "bin/cli.js"
+  },
+  "scripts": {
+    "monitor": "node bin/cli.js",
+    "report": "node bin/report.js"
+  },
+  "keywords": [
+    "monitor",
+    "system",
+    "performance",
+    "metrics",
+    "analytics"
+  ],
+  "author": "ZEUS PM",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

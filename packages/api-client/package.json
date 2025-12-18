@@ -1,0 +1,20 @@
+{
+  "name": "api-client",
+  "version": "2.1.0",
+  "description": "REST API client with advanced features like caching and retry logic",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/client.test.js"
+  },
+  "keywords": [
+    "api",
+    "client",
+    "http",
+    "rest",
+    "fetch"
+  ],
+  "author": "ZEUS PM",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

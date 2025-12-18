@@ -1,0 +1,22 @@
+{
+  "name": "file-manager",
+  "version": "2.0.0",
+  "description": "Robust file system operations and utilities",
+  "main": "index.js",
+  "scripts": {
+    "copy": "node lib/copy.js",
+    "delete": "node lib/delete.js",
+    "watch": "node lib/watch.js"
+  },
+  "keywords": [
+    "file",
+    "filesystem",
+    "copy",
+    "delete",
+    "utilities"
+  ],
+  "author": "ZEUS PM",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,7 @@
+{
+  "indent": 2,
+  "semi": true,
+  "quotes": "single",
+  "trailingComma": "es5",
+  "arrowParens": "always"
+}

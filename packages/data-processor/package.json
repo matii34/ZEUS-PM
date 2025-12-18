@@ -1,0 +1,21 @@
+{
+  "name": "data-processor",
+  "version": "2.0.0",
+  "description": "Data transformation and processing utilities for large datasets",
+  "main": "index.js",
+  "scripts": {
+    "process": "node bin/process.js",
+    "validate": "node bin/validate.js"
+  },
+  "keywords": [
+    "data",
+    "processing",
+    "transformation",
+    "etl",
+    "pipeline"
+  ],
+  "author": "ZEUS PM",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

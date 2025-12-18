@@ -1,0 +1,20 @@
+{
+  "name": "build-tools",
+  "version": "2.1.0",
+  "description": "Comprehensive build tools for modern projects with support for multiple formats",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "build",
+    "compile",
+    "bundler"
+  ],
+  "author": "ZEUS PM",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

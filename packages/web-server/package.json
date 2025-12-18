@@ -1,0 +1,24 @@
+{
+  "name": "web-server",
+  "version": "2.0.0",
+  "description": "Lightweight web server with middleware support and routing",
+  "main": "index.js",
+  "bin": {
+    "web-server": "bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js start",
+    "dev": "node bin/cli.js start --dev"
+  },
+  "keywords": [
+    "server",
+    "web",
+    "http",
+    "middleware",
+    "routing"
+  ],
+  "author": "ZEUS PM",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
