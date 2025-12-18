@@ -180,13 +180,21 @@ cd zeus-pm
 # Install dependencies
 npm install
 
-# Build the project
+# Build the project (automatically makes CLI executable)
 npm run build
 
-# Link globally (optional)
+# Link globally to use 'zeus' command from anywhere
 npm link
 
-# Or run directly with npx
+# Now you can run zeus from any directory:
+zeus --help
+zeus list
+zeus project list
+
+# Or install globally
+npm install -g .
+
+# Or run directly with npx (no build needed)
 npx zeus-pm list
 ```
 
