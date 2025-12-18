@@ -1,0 +1,20 @@
+{
+  "name": "vim",
+  "version": "9.0.1095",
+  "description": "Highly configurable text editor built to enable efficient editing",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "vim",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/vim/vim",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vim/vim"
+  }
+}

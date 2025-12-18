@@ -1,0 +1,20 @@
+{
+  "name": "django",
+  "version": "5.0.0",
+  "description": "High-level Python web framework for rapid development",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "django",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/django/django",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/django/django"
+  }
+}

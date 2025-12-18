@@ -1,0 +1,20 @@
+{
+  "name": "elasticsearch",
+  "version": "8.11.0",
+  "description": "Distributed search and analytics engine built on Lucene",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "elasticsearch",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/elastic/elasticsearch",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elastic/elasticsearch"
+  }
+}

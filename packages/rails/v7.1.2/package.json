@@ -1,0 +1,20 @@
+{
+  "name": "rails",
+  "version": "7.1.2",
+  "description": "Web application framework written in Ruby following MVC pattern",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "rails",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/rails/rails",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rails/rails"
+  }
+}

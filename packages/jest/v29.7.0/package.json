@@ -1,0 +1,20 @@
+{
+  "name": "jest",
+  "version": "29.7.0",
+  "description": "Delightful JavaScript testing framework with focus on simplicity",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "jest",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/jestjs/jest",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jestjs/jest"
+  }
+}

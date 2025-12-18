@@ -1,0 +1,20 @@
+{
+  "name": "rust",
+  "version": "1.75.0",
+  "description": "Systems programming language with focus on safety and performance",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "rust",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/rust-lang/rust",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rust-lang/rust"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "flask",
+  "version": "3.0.0",
+  "description": "Lightweight Python web framework for building web applications",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "flask",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/pallets/flask",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pallets/flask"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "bootstrap",
+  "version": "5.3.2",
+  "description": "Popular CSS framework for responsive, mobile-first web design",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "bootstrap",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/twbs/bootstrap",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/twbs/bootstrap"
+  }
+}

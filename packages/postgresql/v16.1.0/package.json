@@ -1,0 +1,20 @@
+{
+  "name": "postgresql",
+  "version": "16.1.0",
+  "description": "Advanced open source relational database with strong SQL implementation",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "postgresql",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/postgres/postgres",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/postgres/postgres"
+  }
+}

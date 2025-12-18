@@ -1,0 +1,20 @@
+{
+  "name": "fastapi",
+  "version": "0.109.0",
+  "description": "Modern, fast web framework for building APIs with Python",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "fastapi",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/tiangolo/fastapi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tiangolo/fastapi"
+  }
+}

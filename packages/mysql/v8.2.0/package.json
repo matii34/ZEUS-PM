@@ -1,0 +1,20 @@
+{
+  "name": "mysql",
+  "version": "8.2.0",
+  "description": "Open source relational database management system",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "mysql",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/mysql/mysql-server",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mysql/mysql-server"
+  }
+}

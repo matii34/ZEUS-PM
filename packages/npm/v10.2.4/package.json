@@ -1,0 +1,20 @@
+{
+  "name": "npm",
+  "version": "10.2.4",
+  "description": "Package manager for JavaScript and Node.js with millions of reusable packages",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "npm",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/npm/cli",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/npm/cli"
+  }
+}

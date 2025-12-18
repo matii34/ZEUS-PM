@@ -1,0 +1,20 @@
+{
+  "name": "curl",
+  "version": "8.5.0",
+  "description": "Command line tool and library for transferring data with URLs",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "curl",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/curl/curl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/curl/curl"
+  }
+}

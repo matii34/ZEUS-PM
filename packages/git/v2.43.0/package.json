@@ -1,0 +1,20 @@
+{
+  "name": "git",
+  "version": "2.43.0",
+  "description": "Version control system for tracking changes in source code",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "git",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/git/git",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/git/git"
+  }
+}

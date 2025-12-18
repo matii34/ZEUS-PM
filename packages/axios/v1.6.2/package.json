@@ -1,0 +1,20 @@
+{
+  "name": "axios",
+  "version": "1.6.2",
+  "description": "Promise-based HTTP client for browsers and Node.js",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "axios",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/axios/axios",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/axios/axios"
+  }
+}

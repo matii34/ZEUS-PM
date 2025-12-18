@@ -1,0 +1,20 @@
+{
+  "name": "python",
+  "version": "3.12.1",
+  "description": "High-level programming language with dynamic semantics",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "python",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/python/cpython",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/python/cpython"
+  }
+}

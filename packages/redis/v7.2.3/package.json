@@ -1,0 +1,20 @@
+{
+  "name": "redis",
+  "version": "7.2.3",
+  "description": "In-memory data structure store used as database, cache, and message broker",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "redis",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/redis/redis",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/redis/redis"
+  }
+}

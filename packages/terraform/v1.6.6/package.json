@@ -1,0 +1,20 @@
+{
+  "name": "terraform",
+  "version": "1.6.6",
+  "description": "Infrastructure as code tool for building, changing, and versioning infrastructure",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "terraform",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/hashicorp/terraform",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hashicorp/terraform"
+  }
+}

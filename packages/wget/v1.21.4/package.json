@@ -1,0 +1,20 @@
+{
+  "name": "wget",
+  "version": "1.21.4",
+  "description": "Free software package for retrieving files using HTTP, HTTPS, and FTP",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "wget",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://git.savannah.gnu.org/git/wget.git",
+  "repository": {
+    "type": "git",
+    "url": "https://git.savannah.gnu.org/git/wget.git"
+  }
+}

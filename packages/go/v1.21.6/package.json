@@ -1,0 +1,20 @@
+{
+  "name": "go",
+  "version": "1.21.6",
+  "description": "Statically typed compiled programming language",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "go",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/golang/go",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/golang/go"
+  }
+}

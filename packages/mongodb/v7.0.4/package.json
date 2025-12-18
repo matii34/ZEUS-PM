@@ -1,0 +1,20 @@
+{
+  "name": "mongodb",
+  "version": "7.0.4",
+  "description": "Popular NoSQL document-oriented database for storing and retrieving JSON-like data",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "mongodb",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/mongodb/mongo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mongodb/mongo"
+  }
+}

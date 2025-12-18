@@ -1,0 +1,20 @@
+{
+  "name": "lodash",
+  "version": "4.17.21",
+  "description": "Modern utility library delivering modularity, performance & extras",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "lodash",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/lodash/lodash",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lodash/lodash"
+  }
+}

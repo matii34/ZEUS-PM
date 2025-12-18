@@ -1,0 +1,20 @@
+{
+  "name": "selenium",
+  "version": "4.15.2",
+  "description": "Browser automation framework and tools for automated software testing",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "selenium",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SeleniumHQ/selenium",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SeleniumHQ/selenium"
+  }
+}

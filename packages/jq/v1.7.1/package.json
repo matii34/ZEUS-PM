@@ -1,0 +1,20 @@
+{
+  "name": "jq",
+  "version": "1.7.1",
+  "description": "Lightweight and flexible command-line JSON processor",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "jq",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/jqlang/jq",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jqlang/jq"
+  }
+}

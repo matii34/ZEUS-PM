@@ -1,0 +1,20 @@
+{
+  "name": "node",
+  "version": "21.6.1",
+  "description": "JavaScript runtime built on Chrome's V8 JavaScript engine",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "node",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/nodejs/node",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nodejs/node"
+  }
+}

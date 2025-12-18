@@ -1,0 +1,20 @@
+{
+  "name": "redux",
+  "version": "4.2.1",
+  "description": "Predictable state container for JavaScript applications",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "redux",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/reduxjs/redux",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/reduxjs/redux"
+  }
+}

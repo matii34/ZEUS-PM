@@ -1,0 +1,20 @@
+{
+  "name": "laravel",
+  "version": "10.48.2",
+  "description": "Modern PHP web application framework with elegant syntax",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "laravel",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/laravel/laravel",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/laravel/laravel"
+  }
+}

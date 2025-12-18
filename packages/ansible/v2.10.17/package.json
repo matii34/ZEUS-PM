@@ -1,0 +1,20 @@
+{
+  "name": "ansible",
+  "version": "2.10.17",
+  "description": "Automation tool for configuration management and application deployment",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "ansible",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/ansible/ansible",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ansible/ansible"
+  }
+}

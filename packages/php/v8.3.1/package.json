@@ -1,0 +1,20 @@
+{
+  "name": "php",
+  "version": "8.3.1",
+  "description": "Popular general-purpose scripting language for web development",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "php",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/php/php-src",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/php/php-src"
+  }
+}

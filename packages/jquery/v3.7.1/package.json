@@ -1,0 +1,20 @@
+{
+  "name": "jquery",
+  "version": "3.7.1",
+  "description": "Fast, small, and feature-rich JavaScript library",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "jquery",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/jquery/jquery",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jquery/jquery"
+  }
+}

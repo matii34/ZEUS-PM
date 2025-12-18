@@ -1,0 +1,20 @@
+{
+  "name": "nginx",
+  "version": "1.25.3",
+  "description": "Open source web server and reverse proxy with high performance",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "nginx",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/nginx/nginx",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nginx/nginx"
+  }
+}

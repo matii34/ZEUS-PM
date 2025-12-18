@@ -1,0 +1,20 @@
+{
+  "name": "tmux",
+  "version": "3.3.0",
+  "description": "Terminal multiplexer that enables multiple terminals within one screen",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "tmux",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/tmux/tmux",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tmux/tmux"
+  }
+}

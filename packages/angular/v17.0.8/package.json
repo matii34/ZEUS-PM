@@ -1,0 +1,20 @@
+{
+  "name": "angular",
+  "version": "17.0.8",
+  "description": "Platform for building mobile and desktop web applications",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "angular",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/angular/angular",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/angular/angular"
+  }
+}

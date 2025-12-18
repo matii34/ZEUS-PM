@@ -1,0 +1,20 @@
+{
+  "name": "pip",
+  "version": "23.3.2",
+  "description": "Package installer for Python - enables installation of packages from PyPI",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "pip",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/pypa/pip",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pypa/pip"
+  }
+}

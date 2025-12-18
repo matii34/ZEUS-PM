@@ -1,0 +1,20 @@
+{
+  "name": "tailwindcss",
+  "version": "3.3.6",
+  "description": "Utility-first CSS framework for rapidly building custom designs",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "tailwindcss",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/tailwindlabs/tailwindcss",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tailwindlabs/tailwindcss"
+  }
+}

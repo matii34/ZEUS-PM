@@ -1,0 +1,20 @@
+{
+  "name": "express",
+  "version": "4.18.2",
+  "description": "Fast, unopinionated, minimalist web framework for Node.js",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "express",
+    "zeus-pm"
+  ],
+  "author": "Zeus PM Team",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/expressjs/express",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/expressjs/express"
+  }
+}
