@@ -1,0 +1,26 @@
+{
+  "name": "java",
+  "version": "21.0.0",
+  "description": "Java is a high-level, class-based, object-oriented programming language",
+  "category": "language",
+  "author": "Oracle",
+  "license": "GPL-2.0",
+  "dependencies": {},
+  "bin": {
+    "java": "bin/java"
+  },
+  "scripts": {
+    "install": "echo 'java v21.0.0 installed successfully'",
+    "test": "echo 'java v21.0.0 test passed'"
+  },
+  "keywords": ["java", "language", "jvm"],
+  "ZeusMetadata": {
+    "latest": true,
+    "releaseDate": "2023-09-19",
+    "changelog": [
+      "Virtual threads",
+      "Pattern matching improvements",
+      "Performance enhancements"
+    ]
+  }
+}

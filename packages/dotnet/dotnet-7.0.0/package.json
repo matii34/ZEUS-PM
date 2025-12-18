@@ -1,0 +1,26 @@
+{
+  "name": "dotnet",
+  "version": "7.0.0",
+  "description": ".NET is a free, cross-platform, open-source developer platform",
+  "category": "framework",
+  "author": "Microsoft",
+  "license": "MIT",
+  "dependencies": {},
+  "bin": {
+    "dotnet": "bin/dotnet"
+  },
+  "scripts": {
+    "install": "echo 'dotnet v7.0.0 installed successfully'",
+    "test": "echo 'dotnet v7.0.0 test passed'"
+  },
+  "keywords": ["dotnet", "framework", "csharp"],
+  "ZeusMetadata": {
+    "latest": false,
+    "releaseDate": "2023-11-14",
+    "changelog": [
+      "Performance improvements",
+      "New language features",
+      "Enhanced tooling"
+    ]
+  }
+}

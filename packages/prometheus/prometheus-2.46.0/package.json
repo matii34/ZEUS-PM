@@ -1,0 +1,26 @@
+{
+  "name": "prometheus",
+  "version": "2.46.0",
+  "description": "Prometheus is an open-source monitoring and alerting toolkit",
+  "category": "monitoring",
+  "author": "Prometheus Authors",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "bin": {
+    "prometheus": "bin/prometheus"
+  },
+  "scripts": {
+    "install": "echo 'prometheus v2.46.0 installed successfully'",
+    "test": "echo 'prometheus v2.46.0 test passed'"
+  },
+  "keywords": ["prometheus", "monitoring", "metrics"],
+  "ZeusMetadata": {
+    "latest": false,
+    "releaseDate": "2023-09-06",
+    "changelog": [
+      "Enhanced query performance",
+      "New metric types",
+      "Bug fixes"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "php",
+  "version": "8.1.0",
+  "description": "PHP is a popular general-purpose scripting language for web development",
+  "category": "language",
+  "author": "PHP Community",
+  "license": "PHP-3.01",
+  "dependencies": {},
+  "bin": {
+    "php": "bin/php"
+  },
+  "scripts": {
+    "install": "echo 'php v8.1.0 installed successfully'",
+    "test": "echo 'php v8.1.0 test passed'"
+  },
+  "keywords": ["php", "language", "web"],
+  "ZeusMetadata": {
+    "latest": false,
+    "releaseDate": "2023-11-23",
+    "changelog": [
+      "New features",
+      "Performance improvements",
+      "Bug fixes"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "grafana",
+  "version": "10.1.0",
+  "description": "Grafana is an open-source platform for monitoring and observability",
+  "category": "monitoring",
+  "author": "Grafana Labs",
+  "license": "AGPL-3.0",
+  "dependencies": {},
+  "bin": {
+    "grafana": "bin/grafana"
+  },
+  "scripts": {
+    "install": "echo 'grafana v10.1.0 installed successfully'",
+    "test": "echo 'grafana v10.1.0 test passed'"
+  },
+  "keywords": ["grafana", "monitoring", "visualization"],
+  "ZeusMetadata": {
+    "latest": false,
+    "releaseDate": "2023-11-07",
+    "changelog": [
+      "New visualization features",
+      "Dashboard improvements",
+      "Performance enhancements"
+    ]
+  }
+}

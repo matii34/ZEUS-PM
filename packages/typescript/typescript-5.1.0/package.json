@@ -1,0 +1,26 @@
+{
+  "name": "typescript",
+  "version": "5.1.0",
+  "description": "TypeScript is a strongly typed programming language that builds on JavaScript",
+  "category": "language",
+  "author": "Microsoft",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "bin": {
+    "tsc": "bin/tsc"
+  },
+  "scripts": {
+    "install": "echo 'typescript v5.1.0 installed successfully'",
+    "test": "echo 'typescript v5.1.0 test passed'"
+  },
+  "keywords": ["typescript", "language", "compiler"],
+  "ZeusMetadata": {
+    "latest": false,
+    "releaseDate": "2023-11-20",
+    "changelog": [
+      "Improved type checking",
+      "Performance improvements",
+      "New language features"
+    ]
+  }
+}
