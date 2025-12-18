@@ -10,12 +10,31 @@ export interface VersionInfo {
 
 export class VersionParser {
   static extractVersionFromFolder(folderName: string, packageName: string): string | null {
-    // Match patterns like "git-v2.42.0", "react-v18.2.0", etc.
-    const pattern = new RegExp(`${packageName}-v(.+)`, 'i');
-    const match = folderName.match(pattern);
+    // Match patterns like "git-v2.42.0", "git-2.42.0", "react-v18.2.0", "react-18.2.0", etc.
+    // First try pattern with 'v' prefix: "package-v1.0.0"
+    let pattern = new RegExp(`${packageName}-v(.+)`, 'i');
+    let match = folderName.match(pattern);
     
     if (match && match[1]) {
-      return match[1];
+      let version = match[1];
+      // Convert single numbers to proper semver format (1 -> 1.0.0)
+      if (/^\d+$/.test(version)) {
+        version = `${version}.0.0`;
+      }
+      return version;
+    }
+    
+    // Then try pattern without 'v' prefix: "package-1.0.0"
+    pattern = new RegExp(`${packageName}-(.+)`, 'i');
+    match = folderName.match(pattern);
+    
+    if (match && match[1]) {
+      let version = match[1];
+      // Convert single numbers to proper semver format (1 -> 1.0.0)
+      if (/^\d+$/.test(version)) {
+        version = `${version}.0.0`;
+      }
+      return version;
     }
     
     return null;

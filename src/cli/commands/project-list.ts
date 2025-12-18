@@ -121,7 +121,7 @@ async function getProjectInfo(projectName: string): Promise<ProjectInfo | null> 
     
     const versions: Array<{version: string, fullName: string}> = [];
     let description = 'Project template';
-    let latest = '';
+    let latest: string | null = null;
     
     for (const versionDir of versionDirs) {
       const versionPath = path.join(projectDir, versionDir);
@@ -137,17 +137,19 @@ async function getProjectInfo(projectName: string): Promise<ProjectInfo | null> 
         }
         
         // Load project info from latest version
-        if (!latest || VersionParser.isNewerVersion(latest, version || '')) {
-          latest = `${projectName}-${version}`;
-          
-          // Try to read package.json for more info
-          const packageJsonPath = path.join(versionPath, 'package.json');
-          if (await FileManager.exists(packageJsonPath)) {
-            try {
-              const packageJson = await FileManager.readJSON(packageJsonPath);
-              description = packageJson.description || description;
-            } catch (error) {
-              // Use defaults
+        if (version && VersionParser.isValidVersion(version)) {
+          if (!latest || VersionParser.isNewerVersion(latest, version)) {
+            latest = version!;
+            
+            // Try to read package.json for more info
+            const packageJsonPath = path.join(versionPath, 'package.json');
+            if (await FileManager.exists(packageJsonPath)) {
+              try {
+                const packageJson = await FileManager.readJSON(packageJsonPath);
+                description = packageJson.description || description;
+              } catch (error) {
+                // Use defaults
+              }
             }
           }
         }
@@ -165,7 +167,7 @@ async function getProjectInfo(projectName: string): Promise<ProjectInfo | null> 
       name: projectName,
       description,
       versions,
-      latest: versions[0].fullName
+      latest: `${projectName}-${versions[0].version}` // versions[0] is guaranteed to exist here
     };
   } catch (error) {
     console.error(`Error loading project info for ${projectName}:`, error);
