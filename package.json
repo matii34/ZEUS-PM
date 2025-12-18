@@ -9,7 +9,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "ts-node src/index.ts",
-    "install": "npm run build && npm link",
+    "setup": "npm run build && npm link",
     "test": "jest",
     "clean": "rm -rf dist"
   },

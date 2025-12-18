@@ -1,0 +1,13 @@
+{
+  "name": "api-client",
+  "version": "2.1.0",
+  "description": "Simple and efficient API client for making HTTP requests with built-in caching and retry logic",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": ["api", "http", "client", "fetch", "rest"],
+  "author": "Zeus PM Team",
+  "license": "MIT",
+  "changelog": "Enhanced error handling and added configurable timeout options."
+}

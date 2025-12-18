@@ -1,0 +1,17 @@
+{
+  "name": "react-ui",
+  "version": "2.0.0",
+  "description": "A collection of React UI components for building modern web applications with TypeScript support",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack",
+    "test": "jest"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "author": "Zeus PM Team",
+  "license": "MIT",
+  "changelog": "Breaking: Complete redesign with TypeScript. Added 20+ new components. Improved accessibility."
+}

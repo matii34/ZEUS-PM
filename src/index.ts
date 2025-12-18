@@ -7,6 +7,13 @@ import { installCommand } from './commands/install';
 import { uninstallCommand } from './commands/uninstall';
 import { versionCommand } from './commands/version';
 import { helpCommand } from './commands/help';
+import { searchCommand } from './commands/search';
+import { infoCommand } from './commands/info';
+import { showCommand } from './commands/show';
+import { installedCommand } from './commands/installed';
+import { updateCommand } from './commands/update';
+import { outdatedCommand } from './commands/outdated';
+import { rollbackCommand } from './commands/rollback';
 
 const program = new Command();
 
@@ -43,6 +50,43 @@ program
   .command('help')
   .description('Display help information')
   .action(helpCommand);
+
+program
+  .command('search <query>')
+  .description('Search packages by name or keyword')
+  .action((query) => searchCommand(query));
+
+program
+  .command('info <package-name>')
+  .description('Get detailed information about a package')
+  .action((packageName) => infoCommand(packageName));
+
+program
+  .command('show <package-name> [version]')
+  .description('Show full details and changelog for a package version')
+  .action((packageName, version) => showCommand(packageName, version));
+
+program
+  .command('installed')
+  .description('List all packages currently installed on the system')
+  .action(installedCommand);
+
+program
+  .command('update <package-name> [version]')
+  .description('Update an installed package to a newer version')
+  .option('-y, --yes', 'Skip confirmation prompts')
+  .action((packageName, version, options) => updateCommand(packageName, version, options));
+
+program
+  .command('outdated')
+  .description('Show which installed packages have newer versions available')
+  .action(outdatedCommand);
+
+program
+  .command('rollback <package-name> <version>')
+  .description('Downgrade an installed package to a previous version')
+  .option('-y, --yes', 'Skip confirmation prompts')
+  .action((packageName, version, options) => rollbackCommand(packageName, version, options));
 
 // Handle unknown commands
 program.on('command:*', () => {

@@ -9,6 +9,11 @@ A modern, cross-platform package manager CLI tool built with TypeScript for mana
 ## 🏛️ Features
 
 - **Simple CLI Interface**: Easy-to-use commands for package management
+- **Package Discovery**: Advanced search functionality to find packages by name or keyword
+- **Detailed Package Info**: View comprehensive package information including versions, descriptions, and changelogs
+- **Installation Tracking**: Keep track of all installed packages with metadata
+- **Update Management**: Check for outdated packages and update them seamlessly
+- **Version Rollback**: Safely downgrade to previous versions when needed
 - **Semantic Versioning**: Full support for semantic versioning (e.g., v1.0.0, v1.1.0)
 - **Interactive Installation**: Choose installation locations with interactive prompts
 - **Cross-Platform**: Works on Windows, macOS, and Linux
@@ -17,7 +22,57 @@ A modern, cross-platform package manager CLI tool built with TypeScript for mana
 
 ## 📦 Available Commands
 
-### `zeus list [package-name]`
+### Discovery & Information Commands
+
+#### `zeus search <query>`
+Search packages by name or keyword.
+
+```bash
+# Search for packages related to 'formatter'
+zeus search formatter
+
+# Search for packages containing 'build'
+zeus search build
+```
+
+#### `zeus info <package-name>`
+Get detailed information about a package.
+
+```bash
+# View detailed information about build-tools
+zeus info build-tools
+```
+
+Shows:
+- Package description
+- Latest version
+- Total versions available
+- Author
+- Install count
+- Download size
+- Keywords
+- Available versions
+
+#### `zeus show <package-name> [version]`
+Show full details and changelog for a package version.
+
+```bash
+# Show details for latest version
+zeus show build-tools
+
+# Show details for specific version
+zeus show build-tools v2.0.0
+```
+
+Shows:
+- Version-specific description
+- Changelog/release notes
+- Version history
+- Package metadata
+
+### Package Management Commands
+
+#### `zeus list [package-name]`
 List all packages or versions of a specific package.
 
 ```bash
@@ -31,7 +86,7 @@ zeus list react-ui
 zeus list -v
 ```
 
-### `zeus install <package-name> [version]`
+#### `zeus install <package-name> [version]`
 Install a package (latest version if no version specified).
 
 ```bash
@@ -48,7 +103,7 @@ zeus install react-ui 2.0.0
 zeus install react-ui -y
 ```
 
-### `zeus uninstall <package-name>`
+#### `zeus uninstall <package-name>`
 Uninstall a package.
 
 ```bash
@@ -59,14 +114,67 @@ zeus uninstall react-ui
 zeus uninstall react-ui -y
 ```
 
-### `zeus version`
+#### `zeus installed`
+List all packages currently installed on your system.
+
+```bash
+# View all installed packages
+zeus installed
+```
+
+Shows:
+- Package name and version
+- Installation location
+- Date installed
+
+#### `zeus update <package-name> [version]`
+Update an installed package to a newer version.
+
+```bash
+# Update to latest version
+zeus update build-tools
+
+# Update to specific version
+zeus update build-tools v2.1.0
+
+# Skip confirmation prompts
+zeus update build-tools -y
+```
+
+#### `zeus outdated`
+Show which installed packages have newer versions available.
+
+```bash
+# Check for outdated packages
+zeus outdated
+```
+
+Shows:
+- Current version
+- Available version
+- Update command suggestion
+
+#### `zeus rollback <package-name> <version>`
+Downgrade an installed package to a previous version.
+
+```bash
+# Rollback to previous version
+zeus rollback build-tools v2.0.0
+
+# Skip confirmation prompts
+zeus rollback build-tools v2.0.0 -y
+```
+
+### Utility Commands
+
+#### `zeus version`
 Show Zeus Package Manager version.
 
 ```bash
 zeus version
 ```
 
-### `zeus help`
+#### `zeus help`
 Display comprehensive help information.
 
 ```bash
@@ -79,6 +187,43 @@ zeus help
 
 - Node.js (v14 or higher)
 - npm (v6 or higher)
+
+## 📖 Common Workflows
+
+### Discovering and Installing Packages
+
+```bash
+# Search for packages
+zeus search build
+
+# Get detailed information
+zeus info build-tools
+
+# View specific version details
+zeus show build-tools v2.0.0
+
+# Install the package
+zeus install build-tools
+```
+
+### Managing Installed Packages
+
+```bash
+# View installed packages
+zeus installed
+
+# Check for updates
+zeus outdated
+
+# Update a package
+zeus update build-tools
+
+# Rollback if needed
+zeus rollback build-tools v2.0.0
+
+# Uninstall a package
+zeus uninstall build-tools
+```
 
 ### Installation
 
@@ -140,6 +285,13 @@ ZEUS-PM/
 │   │   ├── list.ts           # List command implementation
 │   │   ├── install.ts        # Install command implementation
 │   │   ├── uninstall.ts      # Uninstall command implementation
+│   │   ├── installed.ts      # Installed packages command
+│   │   ├── search.ts         # Search command implementation
+│   │   ├── info.ts           # Package info command
+│   │   ├── show.ts           # Package version details command
+│   │   ├── update.ts         # Update command implementation
+│   │   ├── outdated.ts       # Outdated packages command
+│   │   ├── rollback.ts       # Rollback command implementation
 │   │   ├── version.ts        # Version command implementation
 │   │   └── help.ts           # Help command implementation
 │   ├── utils/                # Utility classes
@@ -198,10 +350,20 @@ packages/my-utils/v1.0.0/
   "dependencies": {
     "some-dependency": "^1.0.0"
   },
+  "keywords": ["utility", "helper", "tool"],
   "author": "Your Name",
-  "license": "MIT"
+  "license": "MIT",
+  "installCount": 100,
+  "downloadSize": "1.2 MB",
+  "changelog": "Initial release with core functionality"
 }
 ```
+
+**Enhanced Metadata Fields:**
+- `keywords`: Array of searchable keywords for `zeus search`
+- `installCount`: Number of installations (for statistics)
+- `downloadSize`: Human-readable package size
+- `changelog`: Version-specific release notes
 
 ## 🔧 Development
 
@@ -209,7 +371,7 @@ packages/my-utils/v1.0.0/
 
 - `npm run build` - Compile TypeScript to JavaScript
 - `npm run dev` - Run in development mode with ts-node
-- `npm run install` - Build and link globally
+- `npm run setup` - Build and link globally
 - `npm run clean` - Remove build artifacts
 - `npm run test` - Run tests
 
@@ -349,10 +511,13 @@ The Zeus Package Manager follows a modular architecture:
 
 ## 🔮 Future Enhancements
 
-- Package search functionality
+- ✅ ~~Package search functionality~~ (Implemented)
+- ✅ ~~Package updates and upgrades~~ (Implemented)
+- ✅ ~~Installation tracking~~ (Implemented)
 - Dependency resolution
-- Package updates and upgrades
 - Repository synchronization
+- Remote package repositories
+- Package integrity verification
 - Plugin system
 - Windows/macOS native installers
 

@@ -1,0 +1,13 @@
+{
+  "name": "utils-library",
+  "version": "1.1.0",
+  "description": "Essential utility functions for JavaScript and TypeScript projects",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": ["utilities", "helpers", "javascript", "typescript"],
+  "author": "Zeus PM Team",
+  "license": "MIT",
+  "changelog": "Added date formatting utilities and array manipulation functions."
+}

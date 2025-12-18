@@ -1,0 +1,18 @@
+{
+  "name": "build-tools",
+  "version": "2.0.0",
+  "description": "Build automation tools and utilities for modern web projects",
+  "main": "index.js",
+  "bin": {
+    "build-tool": "bin/build.js"
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": ["build", "automation", "tools", "bundler", "webpack"],
+  "author": "Zeus PM Team",
+  "license": "MIT",
+  "installCount": 1250,
+  "downloadSize": "2.4 MB",
+  "changelog": "Major version release with improved performance and new bundling features."
+}

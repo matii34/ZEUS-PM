@@ -1,0 +1,13 @@
+{
+  "name": "api-client",
+  "version": "1.0.0",
+  "description": "Simple API client for making HTTP requests",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": ["api", "http", "client", "fetch", "rest"],
+  "author": "Zeus PM Team",
+  "license": "MIT",
+  "changelog": "Initial release with basic HTTP methods support."
+}
