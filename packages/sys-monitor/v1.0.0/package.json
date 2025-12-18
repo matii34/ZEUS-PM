@@ -1,0 +1,13 @@
+{
+  "name": "sys-monitor",
+  "version": "1.0.0",
+  "description": "System monitoring tool for tracking CPU, memory, and disk usage",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/sys-monitor"
+  },
+  "keywords": ["system", "monitor", "cpu", "memory", "disk"],
+  "main": "index.js"
+}

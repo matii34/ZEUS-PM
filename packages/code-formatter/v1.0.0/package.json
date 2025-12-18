@@ -1,0 +1,13 @@
+{
+  "name": "code-formatter",
+  "version": "1.0.0",
+  "description": "Code formatter with support for multiple languages",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/code-formatter"
+  },
+  "keywords": ["formatter", "code", "style", "lint"],
+  "main": "index.js"
+}

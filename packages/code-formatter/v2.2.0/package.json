@@ -1,0 +1,16 @@
+{
+  "name": "code-formatter",
+  "version": "2.2.0",
+  "description": "Advanced code formatter with LSP support and IDE integration",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/code-formatter"
+  },
+  "keywords": ["formatter", "code", "style", "lint", "typescript", "lsp"],
+  "main": "index.js",
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}

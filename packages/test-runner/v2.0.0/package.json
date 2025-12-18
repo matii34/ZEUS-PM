@@ -1,0 +1,16 @@
+{
+  "name": "test-runner",
+  "version": "2.0.0",
+  "description": "Modern test runner with advanced features and performance improvements",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/test-runner"
+  },
+  "keywords": ["test", "runner", "unit", "integration", "snapshot", "parallel"],
+  "main": "index.js",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "sys-monitor",
+  "version": "2.0.0",
+  "description": "Advanced system monitoring with cloud integration and predictive analytics",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/sys-monitor"
+  },
+  "keywords": ["system", "monitor", "cpu", "memory", "disk", "process", "cloud"],
+  "main": "index.js",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "file-manager",
+  "version": "1.0.0",
+  "description": "File management utility for reading, writing, and organizing files",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/file-manager"
+  },
+  "keywords": ["file", "manager", "read", "write", "organize"],
+  "main": "index.js"
+}

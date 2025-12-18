@@ -1,0 +1,13 @@
+{
+  "name": "build-tools",
+  "version": "1.0.0",
+  "description": "Essential build tools for compiling and bundling projects",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/build-tools"
+  },
+  "keywords": ["build", "compile", "bundler", "tools"],
+  "main": "index.js"
+}

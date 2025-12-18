@@ -1,0 +1,16 @@
+{
+  "name": "build-tools",
+  "version": "2.1.0",
+  "description": "Modern build tools with advanced features and plugin system",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/build-tools"
+  },
+  "keywords": ["build", "compile", "bundler", "tools", "minify", "cache", "plugin"],
+  "main": "index.js",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "file-manager",
+  "version": "2.0.0",
+  "description": "Modern file management system with cloud support and advanced features",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/file-manager"
+  },
+  "keywords": ["file", "manager", "read", "write", "organize", "cloud", "sync"],
+  "main": "index.js",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

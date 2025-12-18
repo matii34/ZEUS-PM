@@ -1,0 +1,16 @@
+{
+  "name": "web-server",
+  "version": "2.0.0",
+  "description": "Modern web server framework with advanced features",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/web-server"
+  },
+  "keywords": ["web", "server", "framework", "http", "ssl", "websocket"],
+  "main": "index.js",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

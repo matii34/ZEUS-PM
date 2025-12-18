@@ -1,0 +1,13 @@
+{
+  "name": "web-server",
+  "version": "1.2.0",
+  "description": "Enhanced web server framework with SSL support",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/web-server"
+  },
+  "keywords": ["web", "server", "framework", "http", "ssl"],
+  "main": "index.js"
+}

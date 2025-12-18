@@ -1,0 +1,13 @@
+{
+  "name": "test-runner",
+  "version": "1.0.0",
+  "description": "Lightweight test runner for unit and integration tests",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/test-runner"
+  },
+  "keywords": ["test", "runner", "unit", "integration"],
+  "main": "index.js"
+}

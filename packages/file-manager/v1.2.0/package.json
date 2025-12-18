@@ -1,0 +1,13 @@
+{
+  "name": "file-manager",
+  "version": "1.2.0",
+  "description": "File management utility with batch operations and filtering",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/file-manager"
+  },
+  "keywords": ["file", "manager", "read", "write", "organize", "batch"],
+  "main": "index.js"
+}

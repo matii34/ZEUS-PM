@@ -1,0 +1,13 @@
+{
+  "name": "task-scheduler",
+  "version": "1.0.0",
+  "description": "Production-ready task scheduler for running jobs on schedule",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/task-scheduler"
+  },
+  "keywords": ["task", "scheduler", "cron", "job", "production"],
+  "main": "index.js"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "test-runner",
+  "version": "1.5.0",
+  "description": "Lightweight test runner with snapshot testing and better reporting",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/test-runner"
+  },
+  "keywords": ["test", "runner", "unit", "integration", "snapshot"],
+  "main": "index.js"
+}

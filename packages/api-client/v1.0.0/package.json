@@ -1,0 +1,13 @@
+{
+  "name": "api-client",
+  "version": "1.0.0",
+  "description": "HTTP client for making API requests",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/api-client"
+  },
+  "keywords": ["api", "client", "http", "request"],
+  "main": "index.js"
+}

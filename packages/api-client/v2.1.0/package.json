@@ -1,0 +1,16 @@
+{
+  "name": "api-client",
+  "version": "2.1.0",
+  "description": "Modern HTTP client with GraphQL support and advanced features",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/api-client"
+  },
+  "keywords": ["api", "client", "http", "request", "auth", "graphql"],
+  "main": "index.js",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

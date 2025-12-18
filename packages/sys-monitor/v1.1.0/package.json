@@ -1,0 +1,13 @@
+{
+  "name": "sys-monitor",
+  "version": "1.1.0",
+  "description": "Enhanced system monitoring with process tracking and alerts",
+  "author": "Zeus PM Community",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zeus-pm/sys-monitor"
+  },
+  "keywords": ["system", "monitor", "cpu", "memory", "disk", "process"],
+  "main": "index.js"
+}
