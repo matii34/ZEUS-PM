@@ -30,24 +30,64 @@ export class VersionParser {
   }
 
   static compareVersions(v1: string, v2: string): number {
-    return semver.compare(v1, v2);
+    const normalized1 = this.normalizeVersion(v1);
+    const normalized2 = this.normalizeVersion(v2);
+    return semver.compare(normalized1, normalized2);
   }
 
   static sortVersions(versions: string[], ascending: boolean = false): string[] {
-    const sorted = versions.sort((a, b) => semver.compare(a, b));
+    const sorted = versions.sort((a, b) => {
+      const normalized1 = this.normalizeVersion(a);
+      const normalized2 = this.normalizeVersion(b);
+      return semver.compare(normalized1, normalized2);
+    });
     return ascending ? sorted : sorted.reverse();
   }
 
   static isValidVersion(version: string): boolean {
-    return semver.valid(version) !== null;
+    // Check if it's a valid semver
+    if (semver.valid(version) !== null) {
+      return true;
+    }
+    
+    // Check if it's a simple version like "1", "2", "3" (without dots)
+    // These are common for project versions
+    if (/^\d+$/.test(version)) {
+      return true;
+    }
+    
+    return false;
+  }
+
+  static normalizeVersion(version: string): string {
+    // If it's already a valid semver, return as-is
+    if (semver.valid(version)) {
+      return version;
+    }
+    
+    // If it's a simple number like "1", "2", convert to "1.0.0", "2.0.0"
+    if (/^\d+$/.test(version)) {
+      return `${version}.0.0`;
+    }
+    
+    // If it has one dot like "1.2", convert to "1.2.0"
+    if (/^\d+\.\d+$/.test(version)) {
+      return `${version}.0`;
+    }
+    
+    return version;
   }
 
   static isNewerVersion(current: string, candidate: string): boolean {
-    return semver.gt(candidate, current);
+    const normalizedCurrent = this.normalizeVersion(current);
+    const normalizedCandidate = this.normalizeVersion(candidate);
+    return semver.gt(normalizedCandidate, normalizedCurrent);
   }
 
   static isOlderVersion(current: string, candidate: string): boolean {
-    return semver.lt(candidate, current);
+    const normalizedCurrent = this.normalizeVersion(current);
+    const normalizedCandidate = this.normalizeVersion(candidate);
+    return semver.lt(normalizedCandidate, normalizedCurrent);
   }
 
   static formatVersionInfo(folderName: string, packageName: string): VersionInfo | null {
@@ -77,7 +117,9 @@ export class VersionParser {
     }
 
     return versions.reduce((latest, current) => {
-      return semver.gt(current, latest) ? current : latest;
+      const normalizedLatest = this.normalizeVersion(latest);
+      const normalizedCurrent = this.normalizeVersion(current);
+      return semver.gt(normalizedCurrent, normalizedLatest) ? current : latest;
     });
   }
 

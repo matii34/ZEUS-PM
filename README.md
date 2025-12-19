@@ -51,14 +51,18 @@ zeus uninstall git                 # Remove package
 ### Project Management with Interactive Selection
 
 ```bash
-# List all available projects
+# Upload a new project to GitHub (automatically syncs to main branch)
+zeus project new                   # Interactive: asks for name, version, and source
+zeus project new --name my-app --version v1 --source /path/to/project
+
+# List all available projects (fetches latest from GitHub)
 zeus project list
 
 # Show all versions for a specific project
 zeus project list matin
 zeus project list my-web-app
 
-# Install projects (with interactive version selection)
+# Install projects (downloads from GitHub main branch)
 zeus project install matin         # Interactive version selection + custom path
 zeus project install my-web-app    # Shows available versions, lets user choose
 
@@ -137,6 +141,63 @@ zeus project uninstall matin       # Remove project
 3. **my-cli-tool**
    - my-cli-tool-v1: Basic command line interface tool
    - my-cli-tool-v2: Enhanced CLI tool with additional commands
+
+## 🎯 Creating and Uploading Projects
+
+### Upload a New Project to GitHub
+
+Use `zeus project new` to create and upload a new project directly to GitHub:
+
+```bash
+$ zeus project new
+
+📁 Create New Project
+
+🔄 Fetching latest changes from GitHub...
+✅ Already up to date with GitHub
+
+? Project name: my-awesome-app
+? Version (e.g., v1, v1.0.0, v2.1.0): v1
+? Source directory (path to your project files): /path/to/my-project
+
+📋 Summary:
+  Project: my-awesome-app
+  Version: v1
+  Source: /path/to/my-project
+  Destination: projects/my-awesome-app/my-awesome-app-v1
+  Type: New project
+
+? Proceed with upload? Yes
+
+📁 Copying project files...
+✅ Files copied successfully
+
+📦 Staging files for commit...
+✅ Files staged
+
+💾 Committing: "Add project: my-awesome-app v1"...
+✅ Changes committed
+
+📤 Pushing to GitHub main branch...
+✅ Successfully pushed to GitHub main branch
+
+🎉 Project uploaded successfully!
+
+📍 GitHub URLs:
+  Repository: https://github.com/matii34/ZEUS-PM
+  Project: https://github.com/matii34/ZEUS-PM/tree/main/projects/my-awesome-app/my-awesome-app-v1
+
+✨ Your project is now available on GitHub!
+   Users can install it with: zeus project install my-awesome-app
+```
+
+### Key Features
+
+- **Automatic GitHub Sync**: All uploads go directly to the main branch
+- **Conflict Prevention**: Pulls latest changes before uploading
+- **Version Management**: Supports semantic versioning (v1, v1.0.0, etc.)
+- **Validation**: Checks for clean working directory and git conflicts
+- **Direct URLs**: Provides GitHub links to your uploaded project
 
 ## 🎯 Interactive Installation Example
 

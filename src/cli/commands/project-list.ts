@@ -2,6 +2,7 @@ import * as path from 'path';
 import chalk from 'chalk';
 import { VersionParser } from '../../utils/version-parser';
 import { FileManager } from '../../utils/file-manager';
+import { GitHubFetcher } from '../../utils/github-fetcher';
 
 interface ProjectInfo {
   name: string;
@@ -12,6 +13,13 @@ interface ProjectInfo {
 
 export async function projectListCommand(projectName?: string): Promise<void> {
   try {
+    // Fetch latest from GitHub
+    if (GitHubFetcher.isGitRepository()) {
+      console.log(chalk.blue('🔄 Fetching latest projects from GitHub...'));
+      await GitHubFetcher.ensureLatestProjects();
+      console.log(chalk.green('✅ Project list updated\n'));
+    }
+
     const projectsDir = path.join(process.cwd(), 'projects');
     
     if (!await FileManager.exists(projectsDir)) {
@@ -121,7 +129,7 @@ async function getProjectInfo(projectName: string): Promise<ProjectInfo | null> 
     
     const versions: Array<{version: string, fullName: string}> = [];
     let description = 'Project template';
-    let latest = '';
+    let latestVersion = '';
     
     for (const versionDir of versionDirs) {
       const versionPath = path.join(projectDir, versionDir);
@@ -137,8 +145,8 @@ async function getProjectInfo(projectName: string): Promise<ProjectInfo | null> 
         }
         
         // Load project info from latest version
-        if (!latest || VersionParser.isNewerVersion(latest, version || '')) {
-          latest = `${projectName}-${version}`;
+        if (!latestVersion || VersionParser.isNewerVersion(latestVersion, version || '')) {
+          latestVersion = version || '';
           
           // Try to read package.json for more info
           const packageJsonPath = path.join(versionPath, 'package.json');
@@ -165,7 +173,7 @@ async function getProjectInfo(projectName: string): Promise<ProjectInfo | null> 
       name: projectName,
       description,
       versions,
-      latest: versions[0].fullName
+      latest: versions.length > 0 ? versions[0].fullName : `${projectName}-${latestVersion}`
     };
   } catch (error) {
     console.error(`Error loading project info for ${projectName}:`, error);

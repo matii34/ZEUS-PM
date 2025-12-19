@@ -4,6 +4,7 @@ import inquirer from 'inquirer';
 import { VersionParser } from '../../utils/version-parser';
 import { FileManager } from '../../utils/file-manager';
 import { MetadataTracker } from '../../utils/metadata-tracker';
+import { GitHubFetcher } from '../../utils/github-fetcher';
 
 interface InstallOptions {
   force?: boolean;
@@ -13,6 +14,13 @@ export async function installCommand(packageName: string, version?: string, opti
   try {
     console.log(chalk.cyan(`\n📦 Installing package: ${packageName}`));
     
+    // Fetch latest from GitHub
+    if (GitHubFetcher.isGitRepository()) {
+      console.log(chalk.blue('🔄 Fetching latest from GitHub main branch...'));
+      await GitHubFetcher.ensureLatestProjects();
+      console.log(chalk.green('✅ Latest version fetched\n'));
+    }
+
     if (version) {
       console.log(chalk.gray(`Version: ${version}`));
     }

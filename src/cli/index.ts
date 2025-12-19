@@ -24,6 +24,7 @@ import { project_updateCommand } from './commands/project-update';
 import { project_outdatedCommand } from './commands/project-outdated';
 import { project_rollbackCommand } from './commands/project-rollback';
 import { project_uninstallCommand } from './commands/project-uninstall';
+import { projectNewCommand } from './commands/project-new';
 
 const program = new Command();
 
@@ -101,6 +102,14 @@ program
 const projectCommand = program
   .command('project')
   .description('Project management commands');
+
+projectCommand
+  .command('new')
+  .description('Create and upload a new project to GitHub')
+  .option('--name <name>', 'Project name')
+  .option('--version <version>', 'Project version')
+  .option('--source <path>', 'Source directory path')
+  .action(projectNewCommand);
 
 projectCommand
   .command('list')

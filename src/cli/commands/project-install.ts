@@ -5,6 +5,7 @@ import { VersionParser } from '../../utils/version-parser';
 import { FileManager } from '../../utils/file-manager';
 import { MetadataTracker } from '../../utils/metadata-tracker';
 import { PathValidator } from '../../utils/path-validator';
+import { GitHubFetcher } from '../../utils/github-fetcher';
 
 interface ProjectInstallOptions {
   path?: string;
@@ -13,6 +14,13 @@ interface ProjectInstallOptions {
 export async function project_installCommand(projectName: string, options: ProjectInstallOptions = {}): Promise<void> {
   try {
     console.log(chalk.cyan(`\n📁 Installing project: ${projectName}`));
+    
+    // Fetch latest from GitHub
+    if (GitHubFetcher.isGitRepository()) {
+      console.log(chalk.blue('🔄 Fetching latest from GitHub main branch...'));
+      await GitHubFetcher.ensureLatestProjects();
+      console.log(chalk.green('✅ Latest version fetched\n'));
+    }
     
     // Check if project exists
     const projectDir = path.join(process.cwd(), 'projects', projectName);
