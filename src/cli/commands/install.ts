@@ -1,140 +1,140 @@
 import * as path from 'path';
+import * as fs from 'fs-extra';
 import chalk from 'chalk';
 import inquirer from 'inquirer';
-import { VersionParser } from '../../utils/version-parser';
+import { getItemInfo, normalizeVersionArg, resolveItemVersionDir } from '../../utils/catalog';
 import { FileManager } from '../../utils/file-manager';
 import { MetadataTracker } from '../../utils/metadata-tracker';
+import { PathValidator } from '../../utils/path-validator';
 
 interface InstallOptions {
   force?: boolean;
+  path?: string;
 }
 
-export async function installCommand(packageName: string, version?: string, options: InstallOptions = {}): Promise<void> {
+export async function installCommand(
+  packageName: string,
+  versionArg?: string,
+  options: InstallOptions = {}
+): Promise<void> {
   try {
     console.log(chalk.cyan(`\n📦 Installing package: ${packageName}`));
-    
-    if (version) {
-      console.log(chalk.gray(`Version: ${version}`));
-    }
 
-    // Check if package exists
-    const packageDir = path.join(process.cwd(), 'packages', packageName);
-    if (!await FileManager.exists(packageDir)) {
+    const info = await getItemInfo('package', packageName);
+    if (!info) {
       console.log(chalk.red(`❌ Package '${packageName}' not found.`));
-      console.log(chalk.yellow('\nAvailable packages:'));
       return;
     }
 
-    // Get available versions
-    const availableVersions = await getPackageVersions(packageName);
-    if (availableVersions.length === 0) {
-      console.log(chalk.red(`❌ No versions found for package '${packageName}'.`));
+    const requestedVersion = normalizeVersionArg(versionArg);
+    const targetVersion = requestedVersion ?? info.latest.version;
+
+    const versionExists = info.versions.some(v => v.version === targetVersion);
+    if (!versionExists) {
+      console.log(chalk.red(`❌ Version '${versionArg}' not found for package '${packageName}'.`));
+      console.log(chalk.gray('Available versions:'));
+      info.versions.forEach(v => console.log(`  • ${v.displayName}`));
       return;
     }
 
-    // Determine version to install
-    let targetVersion: string;
-    if (version) {
-      if (!availableVersions.includes(version)) {
-        console.log(chalk.red(`❌ Version '${version}' not found for package '${packageName}'.`));
-        console.log(chalk.yellow('\nAvailable versions:'));
-        availableVersions.forEach((v, index) => {
-          console.log(`  ${index + 1}. ${v}`);
-        });
-        return;
-      }
-      targetVersion = version;
-    } else {
-      // Install latest version
-      targetVersion = availableVersions[0]; // Assuming first is latest after sorting
+    if (!requestedVersion) {
       console.log(chalk.yellow(`Installing latest version: ${targetVersion}`));
     }
 
-    // Check if already installed
     const existing = await MetadataTracker.isInstalled(packageName, 'package');
     if (existing && !options.force) {
-      console.log(chalk.yellow(`⚠️  Package '${packageName}' is already installed.`));
-      const { action } = await inquirer.prompt([
-        {
-          type: 'list',
-          name: 'action',
-          message: 'What would you like to do?',
-          choices: ['Reinstall', 'Cancel']
-        }
-      ]);
+      console.log(chalk.yellow(`⚠️  Package '${packageName}' is already installed (${existing.fullName}).`));
 
-      if (action === 'Cancel') {
-        console.log(chalk.gray('Installation cancelled.'));
-        return;
+      if (process.stdin.isTTY) {
+        const { action } = await inquirer.prompt([
+          {
+            type: 'list',
+            name: 'action',
+            message: 'What would you like to do?',
+            choices: ['Reinstall', 'Cancel']
+          }
+        ]);
+
+        if (action === 'Cancel') {
+          console.log(chalk.gray('Installation cancelled.'));
+          return;
+        }
       }
     }
 
-    // Install the package
-    await installPackageVersion(packageName, targetVersion);
+    const basePath = await resolveInstallBasePath(options.path, packageName);
+    if (!basePath) {
+      return;
+    }
 
+    const sourceDir = await resolveItemVersionDir('package', packageName, targetVersion);
+    if (!sourceDir) {
+      console.log(chalk.red(`❌ Could not locate source files for ${packageName}-v${targetVersion}.`));
+      return;
+    }
+
+    const installDir = path.join(basePath, packageName);
+
+    await fs.ensureDir(basePath);
+    await fs.remove(installDir);
+    await FileManager.copyDir(sourceDir, installDir);
+
+    await MetadataTracker.trackInstallation({
+      name: packageName,
+      version: targetVersion,
+      fullName: `${packageName}-v${targetVersion}`,
+      installedPath: installDir,
+      installationDate: new Date().toISOString(),
+      type: 'package'
+    });
+
+    console.log(chalk.green(`\n✅ Successfully installed ${packageName} v${targetVersion}`));
+    console.log(chalk.gray(`Installed to: ${installDir}`));
+    console.log();
   } catch (error) {
     console.error(chalk.red(`❌ Error installing package: ${error}`));
   }
 }
 
-async function getPackageVersions(packageName: string): Promise<string[]> {
-  try {
-    const packageDir = path.join(process.cwd(), 'packages', packageName);
-    const versionDirs = await FileManager.ensureDir(packageDir);
-    const fs = require('fs-extra');
-    const dirs = await fs.readdir(packageDir);
-    
-    const versions: string[] = [];
-    
-    for (const dir of dirs) {
-      const dirPath = path.join(packageDir, dir);
-      const stat = await fs.stat(dirPath);
-      
-      if (stat.isDirectory()) {
-        const version = VersionParser.extractVersionFromFolder(dir, packageName);
-        if (version && VersionParser.isValidVersion(version)) {
-          versions.push(version);
+async function resolveInstallBasePath(cliPath: string | undefined, packageName: string): Promise<string | null> {
+  let basePath = cliPath;
+
+  if (!basePath) {
+    if (!process.stdin.isTTY) {
+      basePath = path.join(process.cwd(), 'zeus-installed');
+    } else {
+      const answers = await inquirer.prompt([
+        {
+          type: 'input',
+          name: 'basePath',
+          message: 'Where would you like to install? (base directory)',
+          default: path.join(process.cwd(), 'zeus-installed')
         }
-      }
+      ]);
+
+      basePath = answers.basePath;
     }
-
-    // Sort versions (latest first)
-    return VersionParser.sortVersions(versions);
-  } catch (error) {
-    console.error(`Error getting package versions:`, error);
-    return [];
   }
-}
 
-async function installPackageVersion(packageName: string, version: string): Promise<void> {
-  try {
-    const sourceDir = path.join(process.cwd(), 'packages', packageName, `${packageName}-v${version}`);
-    const installDir = path.join(process.cwd(), 'installed', packageName);
-    
-    // Create installation directory
-    await FileManager.ensureDir(installDir);
-    
-    // Copy package files
-    await FileManager.copyDir(sourceDir, installDir);
-    
-    // Track installation
-    const installedItem = {
-      name: packageName,
-      version,
-      fullName: `${packageName}-v${version}`,
-      installedPath: installDir,
-      installationDate: new Date().toISOString(),
-      type: 'package' as const
-    };
-    
-    await MetadataTracker.trackInstallation(installedItem);
-    
-    console.log(chalk.green(`\n✅ Successfully installed ${packageName} v${version}`));
-    console.log(chalk.gray(`Installed to: ${installDir}`));
-    console.log(chalk.yellow(`\nUsage: cd ${installDir} && ${packageName} --help`));
-    
-  } catch (error) {
-    console.error(chalk.red(`❌ Failed to install package: ${error}`));
-    throw error;
+  if (!basePath) {
+    return null;
   }
+
+  const validation = PathValidator.validateInstallationPath(basePath);
+  if (!validation.isValid || !validation.normalizedPath) {
+    console.log(chalk.red('❌ Invalid installation path:'));
+    validation.errors.forEach(e => console.log(`  • ${e}`));
+    return null;
+  }
+
+  // Ensure we can create it (best-effort)
+  const created = PathValidator.createDirectoryIfNotExists(validation.normalizedPath);
+  if (!created.success) {
+    console.log(chalk.red(`❌ Unable to create installation directory: ${created.error ?? 'Unknown error'}`));
+    return null;
+  }
+
+  // Use base path exactly; install goes under <base>/<packageName>
+  console.log(chalk.gray(`Installing into: ${path.join(validation.normalizedPath, packageName)}`));
+  return validation.normalizedPath;
 }

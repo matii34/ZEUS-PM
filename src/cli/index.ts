@@ -2,6 +2,7 @@
 
 import { Command } from 'commander';
 import chalk from 'chalk';
+
 import { listCommand } from './commands/list';
 import { installCommand } from './commands/install';
 import { searchCommand } from './commands/search';
@@ -24,14 +25,24 @@ import { project_updateCommand } from './commands/project-update';
 import { project_outdatedCommand } from './commands/project-outdated';
 import { project_rollbackCommand } from './commands/project-rollback';
 import { project_uninstallCommand } from './commands/project-uninstall';
+import { project_newCommand } from './commands/project-new';
+
+const pkg: { version?: string } = require('../../package.json');
+const zeusVersion = pkg.version ?? '0.0.0';
 
 const program = new Command();
 
-// Main Zeus PM configuration
 program
-  .name('zeus-pm')
+  .name('zeus')
   .description('Complete Zeus Package & Project Manager with versioned structure')
-  .version('1.0.0');
+  .version(zeusVersion);
+
+program
+  .command('version')
+  .description('Show zeus version')
+  .action(() => {
+    console.log(zeusVersion);
+  });
 
 // Package commands
 program
@@ -45,6 +56,7 @@ program
   .description('Install a package')
   .argument('<package-name>', 'Package name to install')
   .argument('[version]', 'Specific version to install (optional)')
+  .option('--path <path>', 'Base installation directory')
   .option('--force', 'Force reinstallation')
   .action(installCommand);
 
@@ -62,9 +74,9 @@ program
 
 program
   .command('show')
-  .description('Show specific package version details')
+  .description('Show package details (defaults to latest version)')
   .argument('<package-name>', 'Package name')
-  .argument('<version>', 'Package version')
+  .argument('[version]', 'Package version (optional)')
   .action(showCommand);
 
 program
@@ -112,7 +124,7 @@ projectCommand
   .command('install')
   .description('Install a project with interactive version selection')
   .argument('<project-name>', 'Project name to install')
-  .option('--path <path>', 'Custom installation path')
+  .option('--path <path>', 'Base installation directory')
   .action(project_installCommand);
 
 projectCommand
@@ -129,15 +141,20 @@ projectCommand
 
 projectCommand
   .command('show')
-  .description('Show specific project version details')
+  .description('Show project details (defaults to latest version)')
   .argument('<project-name>', 'Project name')
-  .argument('<version>', 'Project version')
+  .argument('[version]', 'Project version (optional)')
   .action(project_showCommand);
 
 projectCommand
   .command('installed')
   .description('List all installed projects')
   .action(project_installedCommand);
+
+projectCommand
+  .command('new')
+  .description('Upload a new project version (password protected)')
+  .action(project_newCommand);
 
 projectCommand
   .command('update')
@@ -154,6 +171,7 @@ projectCommand
   .command('rollback')
   .description('Rollback a project to previous version')
   .argument('<project-name>', 'Project name to rollback')
+  .argument('[version]', 'Specific version to rollback to')
   .action(project_rollbackCommand);
 
 projectCommand
@@ -174,7 +192,6 @@ program.on('command:*', (cmd) => {
   process.exit(1);
 });
 
-// Main entry point
 if (require.main === module) {
   program.parse(process.argv);
 }

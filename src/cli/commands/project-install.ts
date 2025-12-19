@@ -1,7 +1,8 @@
 import * as path from 'path';
+import * as fs from 'fs-extra';
 import chalk from 'chalk';
 import inquirer from 'inquirer';
-import { VersionParser } from '../../utils/version-parser';
+import { getItemInfo, resolveItemVersionDir } from '../../utils/catalog';
 import { FileManager } from '../../utils/file-manager';
 import { MetadataTracker } from '../../utils/metadata-tracker';
 import { PathValidator } from '../../utils/path-validator';
@@ -13,167 +14,85 @@ interface ProjectInstallOptions {
 export async function project_installCommand(projectName: string, options: ProjectInstallOptions = {}): Promise<void> {
   try {
     console.log(chalk.cyan(`\n📁 Installing project: ${projectName}`));
-    
-    // Check if project exists
-    const projectDir = path.join(process.cwd(), 'projects', projectName);
-    if (!await FileManager.exists(projectDir)) {
+
+    const info = await getItemInfo('project', projectName);
+    if (!info) {
       console.log(chalk.red(`❌ Project '${projectName}' not found.`));
-      console.log(chalk.yellow('\nAvailable projects:'));
-      await listAvailableProjects();
       return;
     }
 
-    // Get available versions
-    const availableVersions = await getProjectVersions(projectName);
-    if (availableVersions.length === 0) {
-      console.log(chalk.red(`❌ No versions found for project '${projectName}'.`));
-      return;
-    }
+    console.log(chalk.gray(`Found ${info.versions.length} versions`));
 
-    console.log(chalk.gray(`Found ${availableVersions.length} versions`));
-
-    // Interactive version selection
     const { selectedVersion } = await inquirer.prompt([
       {
         type: 'list',
         name: 'selectedVersion',
         message: 'Which version would you like to install?',
-        choices: availableVersions.map(v => ({
-          name: v.fullName,
-          value: v.version
-        }))
+        choices: info.versions.map(v => ({ name: v.displayName, value: v.version }))
       }
     ]);
 
-    // Custom path prompt
-    let installPath = options.path;
-    if (!installPath) {
+    let basePath = options.path;
+
+    if (!basePath) {
       const { customPath } = await inquirer.prompt([
         {
           type: 'input',
           name: 'customPath',
-          message: 'Where would you like to install? (e.g., C:\\projects\\matin or /home/user/projects/matin)',
-          default: path.join(process.cwd(), projectName)
+          message: 'Where would you like to install? (base directory)',
+          default: process.cwd()
         }
       ]);
-      installPath = customPath;
+
+      basePath = customPath;
     }
 
-    // Validate path
-    const validation = PathValidator.validateInstallationPath(installPath!, projectName);
-    if (!validation.isValid) {
-      console.log(chalk.red(`❌ Invalid installation path:`));
-      validation.errors.forEach(error => console.log(`  • ${error}`));
+    if (!basePath) {
       return;
     }
 
-    // Install the project
-    await installProjectVersion(projectName, selectedVersion, validation.normalizedPath!);
-
-  } catch (error) {
-    console.error(chalk.red(`❌ Error installing project: ${error}`));
-  }
-}
-
-async function listAvailableProjects(): Promise<void> {
-  try {
-    const projectsDir = path.join(process.cwd(), 'projects');
-    const fs = require('fs-extra');
-    
-    if (!await FileManager.exists(projectsDir)) {
-      console.log(chalk.yellow('No projects directory found.'));
+    const validation = PathValidator.validateInstallationPath(basePath);
+    if (!validation.isValid || !validation.normalizedPath) {
+      console.log(chalk.red('❌ Invalid installation path:'));
+      validation.errors.forEach(e => console.log(`  • ${e}`));
       return;
     }
 
-    const projectDirs = await fs.readdir(projectsDir);
-    const projects: string[] = [];
-
-    for (const projectName of projectDirs) {
-      const projectPath = path.join(projectsDir, projectName);
-      const stat = await fs.stat(projectPath);
-      
-      if (stat.isDirectory()) {
-        projects.push(projectName);
-      }
+    const created = PathValidator.createDirectoryIfNotExists(validation.normalizedPath);
+    if (!created.success) {
+      console.log(chalk.red(`❌ Unable to create installation directory: ${created.error ?? 'Unknown error'}`));
+      return;
     }
 
-    projects.sort();
-    
-    projects.forEach((project, index) => {
-      console.log(`  ${index + 1}. ${chalk.cyan(project)}`);
-    });
-
-    console.log(chalk.gray(`\nTotal: ${projects.length} projects`));
-  } catch (error) {
-    console.error(`Error listing projects:`, error);
-  }
-}
-
-async function getProjectVersions(projectName: string): Promise<Array<{version: string, fullName: string}>> {
-  try {
-    const projectDir = path.join(process.cwd(), 'projects', projectName);
-    const fs = require('fs-extra');
-    const dirs = await fs.readdir(projectDir);
-    
-    const versions: Array<{version: string, fullName: string}> = [];
-    
-    for (const dir of dirs) {
-      const dirPath = path.join(projectDir, dir);
-      const stat = await fs.stat(dirPath);
-      
-      if (stat.isDirectory()) {
-        const version = VersionParser.extractVersionFromFolder(dir, projectName);
-        if (version && VersionParser.isValidVersion(version)) {
-          versions.push({
-            version,
-            fullName: `${projectName}-${version}`
-          });
-        }
-      }
+    const sourceDir = await resolveItemVersionDir('project', projectName, selectedVersion);
+    if (!sourceDir) {
+      console.log(chalk.red(`❌ Could not locate source files for ${projectName}-v${selectedVersion}.`));
+      return;
     }
 
-    // Sort versions (latest first)
-    versions.sort((a, b) => VersionParser.compareVersions(b.version, a.version));
-    
-    return versions;
-  } catch (error) {
-    console.error(`Error getting project versions:`, error);
-    return [];
-  }
-}
+    const finalInstallPath = path.join(validation.normalizedPath, projectName, `${projectName}-v${selectedVersion}`);
 
-async function installProjectVersion(projectName: string, version: string, installPath: string): Promise<void> {
-  try {
-    const sourceDir = path.join(process.cwd(), 'projects', projectName, `${projectName}-${version}`);
-    const finalInstallPath = path.join(installPath, `${projectName}-${version}`);
-    
-    // Ensure installation directory exists
-    await FileManager.ensureDir(path.dirname(finalInstallPath));
-    
-    // Copy project files
+    await fs.ensureDir(path.dirname(finalInstallPath));
+    await fs.remove(finalInstallPath);
     await FileManager.copyDir(sourceDir, finalInstallPath);
-    
-    // Track installation
-    const installedItem = {
+
+    await MetadataTracker.trackInstallation({
       name: projectName,
-      version,
-      fullName: `${projectName}-${version}`,
+      version: selectedVersion,
+      fullName: `${projectName}-v${selectedVersion}`,
       installedPath: finalInstallPath,
       installationDate: new Date().toISOString(),
-      type: 'project' as const
-    };
-    
-    await MetadataTracker.trackInstallation(installedItem);
-    
-    console.log(chalk.green(`\n✅ ${projectName}-${version} installed to ${finalInstallPath}`));
+      type: 'project'
+    });
+
+    console.log(chalk.green(`\n✅ ${projectName}-v${selectedVersion} installed to ${finalInstallPath}`));
     console.log(chalk.cyan(`\n🎉 Installation completed successfully!`));
     console.log(chalk.yellow(`\nNext steps:`));
     console.log(`  cd ${finalInstallPath}`);
     console.log(`  npm install`);
     console.log(`  npm start`);
-    
+    console.log();
   } catch (error) {
-    console.error(chalk.red(`❌ Failed to install project: ${error}`));
-    throw error;
+    console.error(chalk.red(`❌ Error installing project: ${error}`));
   }
 }
