@@ -1,5 +1,6 @@
 import { FileManager } from './file-manager';
 import * as path from 'path';
+import { getUserDataDir } from './zeus-paths';
 
 export interface InstalledItem {
   name: string;
@@ -17,7 +18,7 @@ export interface InstalledDatabase {
 }
 
 export class MetadataTracker {
-  private static readonly METADATA_FILE = path.join(process.cwd(), '.zeuspm', 'installed.json');
+  private static readonly METADATA_FILE = path.join(getUserDataDir(), 'installed.json');
 
   static async trackInstallation(item: InstalledItem): Promise<void> {
     try {
