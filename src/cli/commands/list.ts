@@ -3,6 +3,7 @@ import * as fs from 'fs-extra';
 import chalk from 'chalk';
 import { VersionParser } from '../../utils/version-parser';
 import { FileManager } from '../../utils/file-manager';
+import { GitHubFetcher } from '../../utils/github-fetcher';
 
 interface PackageInfo {
   name: string;
@@ -14,6 +15,13 @@ interface PackageInfo {
 
 export async function listCommand(packageName?: string): Promise<void> {
   try {
+    // Fetch latest from GitHub
+    if (GitHubFetcher.isGitRepository()) {
+      console.log(chalk.blue('🔄 Fetching latest packages from GitHub...'));
+      await GitHubFetcher.ensureLatestProjects();
+      console.log(chalk.green('✅ Package list updated\n'));
+    }
+
     const packagesDir = path.join(process.cwd(), 'packages');
     
     if (!await FileManager.exists(packagesDir)) {
