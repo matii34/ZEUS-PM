@@ -24,6 +24,7 @@ import { project_updateCommand } from './commands/project-update';
 import { project_outdatedCommand } from './commands/project-outdated';
 import { project_rollbackCommand } from './commands/project-rollback';
 import { project_uninstallCommand } from './commands/project-uninstall';
+import { projectNewCommand } from './commands/project-new';
 
 const program = new Command();
 
@@ -101,6 +102,11 @@ program
 const projectCommand = program
   .command('project')
   .description('Project management commands');
+
+projectCommand
+  .command('new')
+  .description('Add a new project')
+  .action(projectNewCommand);
 
 projectCommand
   .command('list')
